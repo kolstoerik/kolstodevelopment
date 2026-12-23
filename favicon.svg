@@ -1,19 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
-  <!-- Fylt mørk sirkel som gir skarp kontrast i lyse faner -->
-  <circle cx="100" cy="100" r="95" fill="#0B0F17" />
-
-  <!-- Større K-monogram med god luft rundt -->
-  <path fill="#C7B19F" d="M 41 34
-       C 41 29, 56 28, 61 36
-       L 69 85
-       L 134 27
-       C 141 21, 161 35, 154 45
-       L 88 101
-       L 161 154
-       C 167 159, 150 179, 140 174
-       L 72 115
-       L 73 158
-       C 73 167, 59 173, 47 170
-       L 41 164
-       Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Mørk squircle-bakgrunn -->
+  <rect width="64" height="64" rx="14" fill="#151C28" stroke="#222F44" stroke-width="1.5" />
+  
+  <!-- Venstre vertikale stolpe (#F7F5F0) -->
+  <rect x="15" y="14" width="7" height="36" rx="3.5" fill="#F7F5F0" />
+  
+  <!-- Salviegrønn vinkel (#8A9A92) med fill="none" -->
+  <path d="M46 16.5L28 32L46 47.5" fill="none" stroke="#8A9A92" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
