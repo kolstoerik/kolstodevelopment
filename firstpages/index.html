@@ -6,17 +6,21 @@
   <title>First Pages — Calm Baby Memory Book App (No Subscription) | Kolstø Development</title>
   <meta name="description" content="Turn baby photos into a timeless Scandinavian memory book in 2 quiet minutes a week. Preview every page free, build together with your partner, unlock once ($19.99), and print anywhere.">
   <link rel="canonical" href="https://kolstodevelopment.com/firstpages">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kolstodevelopment.com/firstpages">
   <meta property="og:title" content="First Pages — Calm Baby Memory Book App">
-  <meta property="og:description" content="No subscription. No guilt. Capture baby milestones in 2 minutes a week, invite your partner free, and export print-ready files for any photo book service or home printer.">
+  <meta property="og:description" content="No subscription. No guilt. Save up to 42 memories in 2 quiet minutes a week, invite your partner free, and export print-ready files for any photo book service or home printer.">
+  <meta property="og:image" content="https://kolstodevelopment.com/firstpages/og-image.png">
+  <meta property="og:image:alt" content="First Pages — The Keepsake Baby Memory Book">
   <meta property="og:site_name" content="First Pages">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="First Pages — Baby Memory Book App (No Subscription)">
   <meta name="twitter:description" content="Start free, preview every page in 1:1 print scale, unlock once ($19.99), and print anywhere with zero markup.">
+  <meta name="twitter:image" content="https://kolstodevelopment.com/firstpages/og-image.png">
   <meta name="theme-color" content="#F7F5F0">
 
   <!-- Fonts -->
@@ -154,14 +158,22 @@
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border-soft);
       display: grid;
       place-items: center;
       box-shadow: 0 4px 12px rgba(42, 45, 43, 0.06);
+      padding: 5px;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-name {
@@ -402,7 +414,7 @@
     }
 
     .book-photo-frame {
-      width: 54%;
+      width: 56%;
       aspect-ratio: 1 / 1;
       background: #FFFFFF;
       padding: 8px;
@@ -411,27 +423,16 @@
       border: 1px solid rgba(42, 45, 43, 0.06);
       display: grid;
       place-items: center;
+      overflow: hidden;
     }
 
-    .book-photo-inner {
+    .book-cover-photo {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
       border-radius: 2px;
-      background: linear-gradient(145deg, #EFE8E1 0%, #DFD4C8 55%, #D3DFD8 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      color: var(--deep-sage);
-    }
-
-    .book-photo-caption {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      margin-top: 8px;
+      display: block;
     }
 
     .swatch-bar {
@@ -799,10 +800,7 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="First Pages home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E5E56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
+          <img src="logo-sprout.png" alt="" width="24" height="28">
         </span>
         <span class="brand-name">First Pages</span>
       </a>
@@ -831,7 +829,7 @@
 
           <div id="download" class="store-buttons">
             <a
-              id="btn-ios"
+              data-store="ios"
               class="store-btn"
               href="https://apps.apple.com/app/id6846021118"
               target="_blank"
@@ -848,7 +846,7 @@
             </a>
 
             <a
-              id="btn-android"
+              data-store="android"
               class="store-btn secondary"
               href="https://play.google.com/store/apps/details?id=com.kolstoerik.firstpages"
               target="_blank"
@@ -879,14 +877,14 @@
             </div>
 
             <div class="book-photo-frame">
-              <div class="book-photo-inner">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-                <span class="book-photo-caption">1:1 Square Hardcover</span>
-              </div>
+              <img
+                class="book-cover-photo"
+                src="cover-oliver.jpg"
+                alt="Portrait of baby Oliver on the First Pages hardcover baby memory book"
+                width="600"
+                height="600"
+                fetchpriority="high"
+              >
             </div>
           </div>
 
@@ -924,9 +922,9 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
-            <h3>Guilt-free progress</h3>
+            <h3>Up to 42 memories, zero guilt</h3>
             <p>
-              36 gentle milestone prompts from pregnancy to beyond year one — plus custom memories. Skip any prompt you like; unfilled pages quietly disappear when you export.
+              Save up to 42 memories per book — guided milestone prompts and custom stories — from pregnancy through the first years. Skip any prompt you like; unfilled pages quietly disappear when you export.
             </p>
           </article>
 
@@ -989,7 +987,7 @@
             </li>
             <li>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>Write in any language</strong> — full support for Nordic (æøåäö), European, Arabic, Hebrew, CJK and more</span>
+              <span><strong>Write in any language</strong> — full support for Spanish, French, Italian, German, Nordic, Arabic, Hebrew, CJK, and global scripts</span>
             </li>
           </ul>
         </div>
@@ -1045,9 +1043,9 @@
           </details>
 
           <details name="faq">
-            <summary>Can I write our baby book in Norwegian, Swedish, Danish, or another language?</summary>
+            <summary>Can I write our baby book in Spanish, French, Italian, or another language?</summary>
             <p>
-              Yes. While the app menus are currently in simple English, every exported page is 100% language-neutral — you control all cover text, date formats, titles, and stories, with built-in typography support for Nordic, European, and global scripts.
+              Yes. While the app menus are currently in simple English, every exported page is 100% language-neutral — you control all cover text, date formats, titles, and stories, with built-in typography support for Spanish, French, Italian, German, Nordic languages, Arabic, Hebrew, Japanese, Chinese, Korean, and more.
             </p>
           </details>
         </div>
@@ -1063,7 +1061,8 @@
           </p>
           <div class="store-buttons">
             <a
-              class="store-btn is-primary"
+              data-store="ios"
+              class="store-btn"
               href="https://apps.apple.com/app/id6846021118"
               target="_blank"
               rel="noopener noreferrer"
@@ -1078,6 +1077,7 @@
             </a>
 
             <a
+              data-store="android"
               class="store-btn secondary"
               href="https://play.google.com/store/apps/details?id=com.kolstoerik.firstpages"
               target="_blank"
@@ -1114,20 +1114,26 @@
 
   <script>
     (function () {
-      // 1. Highlight the most relevant store button for the visitor's OS
+      // 1. Highlight the most relevant store button for the visitor's OS (hero + bottom CTA)
       const ua = navigator.userAgent || '';
-      const iosBtn = document.getElementById('btn-ios');
-      const androidBtn = document.getElementById('btn-android');
       const isAndroid = /Android/i.test(ua);
+      const iosButtons = document.querySelectorAll('[data-store="ios"]');
+      const androidButtons = document.querySelectorAll('[data-store="android"]');
 
-      if (iosBtn && androidBtn) {
-        if (isAndroid) {
-          androidBtn.classList.remove('secondary');
-          androidBtn.classList.add('is-primary');
-          iosBtn.classList.add('secondary');
-        } else {
-          iosBtn.classList.add('is-primary');
-        }
+      if (isAndroid) {
+        androidButtons.forEach((b) => {
+          b.classList.remove('secondary');
+          b.classList.add('is-primary');
+        });
+        iosButtons.forEach((b) => {
+          b.classList.remove('is-primary');
+          b.classList.add('secondary');
+        });
+      } else {
+        iosButtons.forEach((b) => {
+          b.classList.remove('secondary');
+          b.classList.add('is-primary');
+        });
       }
 
       // 2. Interactive 7-color hardcover preview switcher
